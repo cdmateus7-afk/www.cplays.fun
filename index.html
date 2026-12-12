@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cplays.fun — Portal Oficial CPlays Games & Gemini</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: #070913;
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* =====================================================================
+           1. CABEÇALHO ESTILO POKI / FRIV (cplays.fun)
+           ===================================================================== */
+        header {
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #1e293b;
+            padding: 14px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #ec4899 100%);
+            color: #0f172a;
+            font-weight: 900;
+            font-size: 1.4rem;
+            padding: 6px 14px;
+            border-radius: 12px;
+            letter-spacing: 1px;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+        }
+
+        .logo-badge span {
+            color: #ffffff;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 380px;
+            display: flex;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 999px;
+            padding: 8px 16px;
+        }
+
+        .search-bar input {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            width: 100%;
+            outline: none;
+            font-size: 0.92rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-random {
+            background: #fde047;
+            color: #0f172a;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .btn-random:hover {
+            transform: scale(1.04);
+            box-shadow: 0 0 16px rgba(253, 224, 71, 0.45);
+        }
+
+        /* =====================================================================
+           2. FILTROS POR CATEGORIA
+           ===================================================================== */
+        .filters {
+            display: flex;
+            gap: 10px;
+            padding: 18px 28px 6px;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            background: #1e293b;
+            color: #cbd5e1;
+            border: 1px solid #334155;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .filter-pill:hover, .filter-pill.active {
+            background: #38bdf8;
+            color: #0f172a;
+            border-color: #38bdf8;
+        }
+
+        /* =====================================================================
+           3. GRELHA DE JOGOS E APLICAÇÕES
+           ===================================================================== */
+        main {
+            flex: 1;
+            padding: 20px 28px 40px;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .game-card {
+            background: #111827;
+            border: 2px solid #1e293b;
+            border-radius: 18px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            border-color: #38bdf8;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .card-banner {
+            height: 135px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.6rem;
+            position: relative;
+        }
+
+        .card-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(15, 23, 42, 0.8);
+            color: #fde047;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 4px 9px;
+            border-radius: 8px;
+            text-transform: uppercase;
+        }
+
+        .card-body {
+            padding: 14px 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            color: #ffffff;
+        }
+
+        .card-desc {
+            font-size: 0.82rem;
+            color: #94a3b8;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .play-badge {
+            background: #1e293b;
+            color: #38bdf8;
+            text-align: center;
+            padding: 8px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            transition: 0.15s;
+        }
+
+        .game-card:hover .play-badge {
+            background: #38bdf8;
+            color: #0f172a;
+        }
+
+        /* =====================================================================
+           4. REPRODUTOR INTEGRADO (ARCADE PLAYER MODAL)
+           ===================================================================== */
+        #playerModal {
+            position: fixed;
+            inset: 0;
+            background: #020617;
+            z-index: 200;
+            display: none;
+            flex-direction: column;
+        }
+
+        .player-topbar {
+            background: #0f172a;
+            border-bottom: 2px solid #1e293b;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-weight: 900;
+            font-size: 1.05rem;
+            color: #fde047;
+        }
+
+        .player-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .p-btn {
+            background: #1e293b;
+            color: #ffffff;
+            border: 1px solid #334155;
+            padding: 7px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+
+        .p-btn:hover {
+            background: #334155;
+        }
+
+        .p-btn.close {
+            background: #ef4444;
+            border-color: #ef4444;
+        }
+
+        iframe#gameFrame {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #000;
+        }
+
+        footer {
+            text-align: center;
+            padding: 18px;
+            border-top: 1px solid #1e293b;
+            color: #64748b;
+            font-size: 0.82rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <div class="logo-badge">cplays<span>.fun</span></div>
+            <span style="color:#94a3b8; font-size:0.85rem; font-weight:700;">Arcade & Apps Studio</span>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Procurar jogo ou app no cplays.fun..." oninput="renderGames()">
+        </div>
+
+        <div class="header-actions">
+            <button class="btn-random" onclick="playRandomGame()">🎲 Jogo Aleatório</button>
+        </div>
+    </header>
+
+    <div class="filters">
+        <button class="filter-pill active" onclick="setCategory('all', this)">Todos (10)</button>
+        <button class="filter-pill" onclick="setCategory('acao', this)">🎮 Ação & 3D</button>
+        <button class="filter-pill" onclick="setCategory('estrategia', this)">🧠 Estratégia & Puzzle</button>
+        <button class="filter-pill" onclick="setCategory('hacker', this)">💻 Sistemas & Hacker</button>
+        <button class="filter-pill" onclick="setCategory('apps', this)">📱 Apps & Utilidades</button>
+    </div>
+
+    <main>
+        <div class="section-title">🔥 Catálogo Oficial CPlays Games & Gemini</div>
+        <div class="games-grid" id="gamesGrid"></div>
+    </main>
+
+    <footer>
+        cplays.fun • Criado por CPlays Games & Gemini • Todos os projetos reunidos num só lugar.
+    </footer>
+
+    <!-- JANELA DO JOGO EM ECRÃ INTEIRO -->
+    <div id="playerModal">
+        <div class="player-topbar">
+            <div class="player-title" id="activeGameTitle">A carregar...</div>
+            <div class="player-controls">
+                <button class="p-btn" onclick="reloadCurrentGame()">🔄 Reiniciar</button>
+                <button class="p-btn" onclick="toggleFullscreen()">⛶ Ecrã Inteiro</button>
+                <button class="p-btn close" onclick="closeGame()">✕ Voltar ao Portal</button>
+            </div>
+        </div>
+        <iframe id="gameFrame" src=""></iframe>
+    </div>
+
+    <script>
+        const catalog = [
+            {
+                title: "Ilhas de Bugiganga 3D",
+                file: "A ilha das bijugangas project final_2.html",
+                category: "acao",
+                tag: "3D • Aventura",
+                icon: "🏝️",
+                gradient: "linear-gradient(135deg, #0ea5e9, #2563eb)",
+                desc: "Explora 5 ilhas flutuantes com o Bibi e a Faísca, pilota o barco voador e derrota o Pato-Robô Colossal!"
+            },
+            {
+                title: "VOID.EXE: Caçador de Bugigangas",
+                file: "Glitch Void_2.html",
+                category: "acao",
+                tag: "Plataformas • Caos",
+                icon: "🌀",
+                gradient: "linear-gradient(135deg, #ec4899, #8b5cf6)",
+                desc: "Salta no Vazio estilo Gumball, usa Ctrl+Z para voltar no tempo e sobrevive aos glitches."
+            },
+            {
+                title: "Jogo do Galo: Edição Suprema",
+                file: "Jogo da velha X O_2.html",
+                category: "estrategia",
+                tag: "Tabuleiro • IA Einstein",
+                icon: "❌",
+                gradient: "linear-gradient(135deg, #6366f1, #38bdf8)",
+                desc: "Modos 3x3 até 9x9 (4 jogadores), tabuleiro Supremo, Torneio, Desafio Diário e Bot Einstein."
+            },
+            {
+                title: "O Interruptor",
+                file: "O Interruptor..html",
+                category: "estrategia",
+                tag: "Mistério • Lanterna",
+                icon: "🔦",
+                gradient: "linear-gradient(135deg, #1e293b, #475569)",
+                desc: "Está tudo escuro... Usa a lanterna, procura a escada e troca a lâmpada antes que o disjuntor exploda."
+            },
+            {
+                title: "CPlays OS v7.5 (PC Podre)",
+                file: "pc_podre_2.html",
+                category: "hacker",
+                tag: "Simulador OS",
+                icon: "💻",
+                gradient: "linear-gradient(135deg, #1d4ed8, #0f172a)",
+                desc: "Liga o portátil, entra no sistema e cuidado com o que descarregas no CPlays Navigator!"
+            },
+            {
+                title: "Overlord Terminal (H@CK3R)",
+                file: "H@CK3R.html",
+                category: "hacker",
+                tag: "Terminal • Comandos",
+                icon: "📟",
+                gradient: "linear-gradient(135deg, #052e16, #16a34a)",
+                desc: "Terminal da Darknet com comandos secretos de invasão, modo Matrix e efeitos sonoros."
+            },
+            {
+                title: "Mainframe Quantum",
+                file: "xK9!vP4$mQ2zT7#wB5&_2.html",
+                category: "hacker",
+                tag: "Acesso Restrito",
+                icon: "☣️",
+                gradient: "linear-gradient(135deg, #09090b, #15803d)",
+                desc: "Ligação encriptada ao terminal remoto. Tens 3 tentativas para descobrir a palavra-passe."
+            },
+            {
+                title: "CPlays Phone Pro v1.5",
+                file: "celular 2_2.html",
+                category: "apps",
+                tag: "Smartphone Virtual",
+                icon: "📱",
+                gradient: "linear-gradient(135deg, #311042, #ec4899)",
+                desc: "Desbloqueia o telemóvel (PIN 123456), conversa no C-Chat com IA e ouve batidas no C-Music."
+            },
+            {
+                title: "CPlays Music (Estilo Spotify)",
+                file: "Spotify_2.html",
+                category: "apps",
+                tag: "Leitor de Música",
+                icon: "🎧",
+                gradient: "linear-gradient(135deg, #1db954, #121212)",
+                desc: "Leitor de música moderno com barra de progresso interativa e playlist da CPlays Network."
+            },
+            {
+                title: "Relógio Digital & Alarme",
+                file: "Relogio_2.html",
+                category: "apps",
+                tag: "Utilidade",
+                icon: "⏰",
+                gradient: "linear-gradient(135deg, #0f172a, #00ff88)",
+                desc: "Relógio digital sincronizado ao segundo com despertador sonoro integrado."
+            }
+        ];
+
+        let currentCategory = 'all';
+        let currentFile = '';
+
+        function setCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            renderGames();
+        }
+
+        function renderGames() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const grid = document.getElementById('gamesGrid');
+
+            const filtered = catalog.filter(item => {
+                const matchesCat = currentCategory === 'all' || item.category === currentCategory;
+                const matchesText = item.title.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+                return matchesCat && matchesText;
+            });
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="game-card" onclick="launchGame('${item.file}', '${item.title.replace(/'/g, "\\'")}')">
+                    <div class="card-banner" style="background: ${item.gradient};">
+                        <span class="card-tag">${item.tag}</span>
+                        <span>${item.icon}</span>
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <div class="card-title">${item.title}</div>
+                            <div class="card-desc">${item.desc}</div>
+                        </div>
+                        <div class="play-badge">▶ Jogar Agora</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function launchGame(file, title) {
+            currentFile = file;
+            document.getElementById('activeGameTitle').textContent = `cplays.fun — ${title}`;
+            document.getElementById('gameFrame').src = encodeURI(file);
+            document.getElementById('playerModal').style.display = 'flex';
+        }
+
+        function closeGame() {
+            document.getElementById('playerModal').style.display = 'none';
+            document.getElementById('gameFrame').src = '';
+            if (document.fullscreenElement) {
+                document.exitFullscreen().catch(() => {});
+            }
+        }
+
+        function reloadCurrentGame() {
+            const frame = document.getElementById('gameFrame');
+            frame.src = encodeURI(currentFile);
+        }
+
+        function toggleFullscreen() {
+            const modal = document.getElementById('playerModal');
+            if (!document.fullscreenElement) {
+                modal.requestFullscreen().catch(() => {});
+            } else {
+                document.exitFullscreen().catch(() => {});
+            }
+        }
+
+        function playRandomGame() {
+            const pick = catalog[Math.floor(Math.random() * catalog.length)];
+            launchGame(pick.file, pick.title);
+        }
+
+        renderGames();
+    </script>
+</body>
+</html>
